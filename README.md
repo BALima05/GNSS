@@ -107,6 +107,8 @@ Existem algumas :triangular_flag_on_post: **flags** :triangular_flag_on_post: a 
 - ```--destino``` Define a pasta de destino na qual os arquivos baixados serão guardados.
 - ```--sobrescrever``` Passa a verificação se já há o arquivo desejado baixado localmente e força o download do arquivo pela RBMC novamente.
 
+*Obs.: Caso não sejam passados a estação, o dia ou o mês desejados nas flags, o script entra num modo interativo onde pede ao usuário, pelo terminal, essas informações.*
+
 ### 1IBGE-RBMC.py
 
  :construction: Em progresso :construction:
