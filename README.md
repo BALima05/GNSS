@@ -22,7 +22,10 @@ Os dados são coletados pelo serviço RBMC do IBGE, e processados através da fe
 
 A primeira etapa para o processamento dos dados é a obtenção deles, que é feita diretamente através da ferramenta disponibilizada pelo IBGE, o [RBMC - Rede Brasileira de Monitoramento Contínuo dos Sistemas GNSS](https://www.ibge.gov.br/geociencias/informacoes-sobre-posicionamento-geodesico/rede-geodesica/16258-rede-brasileira-de-monitoramento-continuo-dos-sistemas-gnss-rbmc.html?=&t=dados-diarios-e-situacao-operacional), da qual é possível obter os dados de GNSS em qualquer intervalo de tempo para as estações brasileiras. 
 
-A obtenção destes dados ... (em progresso - automação)
+A obtenção destes dados é feita através do geoftp para o servidor da RBMC, onde o os arquivos do período informado são baixados para passarem pelo fluxo de processamento. 
+ - Caso seja passado um dia, será obtido o arquivo .zip contendo o dia correspondente, que então passará pelo resto do script.
+ - Caso seja passado um mês, será obtido o .zip contendo todos os arquivos dos dias daquele mês que então passarão pelo resto do script.
+ - Caso seja passado um ano, serão baixados mês a mês: Cada mês será baixado individualmente e totalmente processado no script antes de passar para o próximo mês.
 
 Todos os dados são disponibilizados em arquivos .d (dados de observação - comprimidos em Hatanaka), .g (arquivos de navegação do GLONASS), .n (arquivos de navegação do GPS), .l (logs, dados brutos de observação).
 
@@ -92,7 +95,19 @@ Obs.: Este projeto utiliza **Python 3.14.4** Sua instalação é imperativa para
 
 Obs².: O processamento de 1 mês inteiro de dados pode ocupar de 7 a 10 gigabytes (gb) antes da rotina de limpeza dependendo da quantidade de observações em cada dia. Tenha a certeza de que há armazenamento suficiente antes de executar a rotina (após a limpeza, cada mês ocupa pouco menos que 1gb).
 
- ### 1IBGE-RBMC.py
+### 0BAIXAR-DADOS.py
+
+O download de dados do servidor da RBMC, de forma automática, é realizada através do geoftp no script ```0BAIXAR-DADOS.PY```, que verifica se o arquivo requerido já existe localmente, caso não, baixa-os e prepara o ```.json``` para seguir o script.
+
+Existem algumas :triangular_flag_on_post: **flags** :triangular_flag_on_post: a serem utilizadas para o funcionamento do script:
+
+- ```--estacao```: Indica a estação da RBMC da qual se deseja obter os dados. Deve estar no formato de sigla de 4 dígitos (ex.: POLI)
+- ```--data```: Deve ser usada quando se quer passar um único dia específico. Deve estar no formato YYYY-MM-DD (ex.: 2025-05-15)
+- ```--mes```: Deve ser usada quando se quer obter os dados de um mês inteiro específico. Deve estar no formato YYYY-MM (ex.: 2025-05)
+- ```--destino``` Define a pasta de destino na qual os arquivos baixados serão guardados.
+- ```--sobrescrever``` Passa a verificação se já há o arquivo desejado baixado localmente e força o download do arquivo pela RBMC novamente.
+
+### 1IBGE-RBMC.py
 
  :construction: Em progresso :construction:
 

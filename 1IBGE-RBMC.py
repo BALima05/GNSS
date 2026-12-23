@@ -346,7 +346,13 @@ def resolver_navegacao(pasta_d, pasta_nav):
 def main():
     print("🔧 PROCESSAMENTO GNSS - SCRIPT OTIMIZADO (PARA RTKLIB)")
     
-    origem_zip = config.IBGE_ZIP
+    origem_salva = utils.carregar_estado("ibge_zip")
+    if origem_salva and Path(origem_salva).exists():
+        origem_zip = origem_salva
+        print(f"📂 Usando origem salva pelo script 0: {origem_zip}")
+    else:
+        origem_zip = config.IBGE_ZIP
+        print(f"📂 Usando origem do config.py: {origem_zip}")
     mes_ano = descobrir_mes_ano_automatico(origem_zip)
 
     CAMINHO_CRX2RNX = Path(config.CRX2RNX_PATH)
