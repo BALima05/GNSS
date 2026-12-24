@@ -86,6 +86,8 @@ def inserir_fcn_no_obs(obs_in, obs_out, fcn):
 
 # PPP COM gLAB
 def processar_ppp_glab(arquivo_obs, pasta_produtos, pasta_nav, config_file, glab_path, pasta_saida):
+    pasta_tmp = None
+    obs_tmp = None
     try:
         arquivo_obs = Path(arquivo_obs)
         pasta_produtos = Path(pasta_produtos)
@@ -125,7 +127,8 @@ def processar_ppp_glab(arquivo_obs, pasta_produtos, pasta_nav, config_file, glab
                 return f"⚠️ Pulei {arquivo_obs.name}: Nenhum FCN GLONASS encontrado em {nav_brdc[0].name}."
             pasta_tmp = pasta_saida / "_obs_com_fcn"
             pasta_tmp.mkdir(exist_ok=True)
-            obs_para_glab = pasta_tmp / arquivo_obs.name
+            obs_tmp = pasta_tmp / arquivo_obs.name
+            obs_para_glab = obs_tmp
             inserir_fcn_no_obs(arquivo_obs, obs_para_glab, fcn)
 
         # --- Comando: PPP = SOMENTE -input:orb e -input:clk (sem -input:nav) ---
@@ -163,6 +166,17 @@ def processar_ppp_glab(arquivo_obs, pasta_produtos, pasta_nav, config_file, glab
 
     except Exception as e:
         return f"💥 Erro de execução em {arquivo_obs.name}: {e}"
+    finally:
+        if obs_tmp is not None:
+            try:
+                obs_tmp.unlink(missing_ok=True)
+            except OSError:
+                pass
+        if pasta_tmp is not None:
+            try:
+                pasta_tmp.rmdir()
+            except OSError:
+                pass
 
 
 def main():
