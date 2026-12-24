@@ -103,10 +103,9 @@ def encontrar_melhor_arquivo(lista_arquivos_server, ano, doy, tipo):
     # Ex: IGS0OPSFIN_20240040000_01D_15M_ORB.SP3.gz
     # Busca por *YYYYDDD*ORB.SP3*
     if tipo == 'sp3':
-        padrao_longo = f"*_{ano_str}{doy_str}*ORB.SP3*" 
-    else: # clk
-        # Forçar o "30S" no nome do arquivo
-        padrao_longo = f"*_{ano_str}{doy_str}*30S_CLK.CLK*"
+        padrao_longo = f"COD0OPSFIN_{ano_str}{doy_str}*ORB.SP3*"
+    else:
+        padrao_longo = f"COD0OPSFIN_{ano_str}{doy_str}*30S_CLK.CLK*"
 
     # Padrão 2: Nome Curto (Legado)
     # Ex: igsWWWD.sp3.Z (Isso é difícil de montar aqui sem a semana, 
